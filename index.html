@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10120f">
+<meta name="description" content="The personal portfolio of Ankush — exploring technology, creative systems, and the future.">
+<title>Ankush — Building at the edges</title>
+<style>
+:root{
+  --ink:#10120f; --ink2:#171a15; --paper:#f0f0df; --muted:#a8ad9b;
+  --acid:#d8ff62; --lilac:#a48cff; --coral:#ff806b; --line:rgba(240,240,223,.14);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--acid);color:var(--ink)}
+#field{position:fixed;inset:0;z-index:-3;overflow:hidden;background:
+ radial-gradient(ellipse at 12% 15%,rgba(164,140,255,.14),transparent 34%),
+ radial-gradient(ellipse at 88% 22%,rgba(216,255,98,.10),transparent 30%),
+ radial-gradient(ellipse at 60% 90%,rgba(255,128,107,.10),transparent 38%),#10120f}
+#field:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg at 50% 50%,transparent 0 20%,rgba(164,140,255,.12) 27%,transparent 37%,rgba(216,255,98,.10) 52%,transparent 64%,rgba(255,128,107,.10) 78%,transparent 90%);filter:blur(75px);animation:orbit 32s linear infinite}
+#field:after{content:"";position:absolute;inset:0;opacity:.19;background-image:linear-gradient(rgba(240,240,223,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(240,240,223,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}
+.brand{font-weight:850;letter-spacing:-.06em;font-size:1.3rem}.brand span{color:var(--acid)}
+.navlinks{display:flex;gap:30px;color:var(--muted);font: .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.navlinks a:hover{color:var(--acid)}
+.status{font: .68rem var(--mono);color:var(--acid);border:1px solid rgba(216,255,98,.3);padding:9px 12px;border-radius:30px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:90px 0 110px;position:relative}
+.eyebrow{font: .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acid);display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--acid)}
+h1{font-size:clamp(4rem,9vw,8.6rem);line-height:.88;letter-spacing:-.09em;margin:28px 0 30px;font-weight:850}
+h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(240,240,223,.68)}
+h1 .accent{color:var(--acid)}
+.hero-copy{font-size:1.05rem;line-height:1.8;color:#c1c5b6;max-width:540px}
+.hero-actions{display:flex;gap:14px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.btn{padding:14px 19px;border-radius:4px;border:1px solid var(--line);font: .72rem var(--mono);letter-spacing:.05em;text-transform:uppercase;transition:.25s;display:inline-flex;gap:14px;align-items:center}
+.btn.primary{background:var(--acid);color:var(--ink);border-color:var(--acid);font-weight:800}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0005}
+.hero-art{height:460px;display:grid;place-items:center;perspective:1000px;position:relative}
+.orbit-card{width:min(360px,90%);aspect-ratio:.82;border:1px solid rgba(240,240,223,.22);border-radius:180px 180px 18px 18px;background:linear-gradient(145deg,rgba(164,140,255,.19),rgba(216,255,98,.06) 55%,rgba(255,128,107,.14));backdrop-filter:blur(12px);position:relative;transform:rotateY(-16deg) rotateX(8deg);box-shadow:30px 35px 80px #0008,inset 0 0 60px #ffffff0b;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotateY(8deg) rotateX(-4deg)}}
+.orbit-card:before{content:"";position:absolute;inset:13%;border:1px solid rgba(216,255,98,.38);border-radius:50%;transform:rotate(-25deg) scaleX(.7)}
+.orbit-card:after{content:"";position:absolute;width:72%;height:72%;left:14%;top:14%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--acid),#9a9f45 14%,#4a3c72 43%,transparent 70%);filter:blur(2px);opacity:.8}
+.core{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.core strong{font-size:5.5rem;letter-spacing:-.12em;color:var(--paper);text-shadow:0 8px 40px #0008}
+.core small{font: .64rem var(--mono);letter-spacing:.18em;color:var(--acid);margin-top:8px}
+.float-tag{position:absolute;z-index:3;padding:11px 14px;background:#20231c;border:1px solid var(--line);font: .66rem var(--mono);box-shadow:0 12px 30px #0006}
+.tag-a{top:12%;left:-4%;transform:rotate(-7deg)}.tag-b{right:-4%;top:37%;transform:rotate(5deg)}.tag-c{bottom:12%;left:4%;transform:rotate(4deg)}
+.scrollhint{position:absolute;bottom:30px;left:0;color:var(--muted);font: .65rem var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.scrollhint span{color:var(--acid);margin-right:10px}
+section{padding:110px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:48px}
+.kicker{font: .68rem var(--mono);color:var(--acid);letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(2.5rem,5vw,4.7rem);line-height:.98;letter-spacing:-.075em;margin:14px 0 0}
+.section-note{max-width:310px;color:var(--muted);font-size:.9rem;line-height:1.7}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.about-stamp{border:1px solid var(--line);min-height:300px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(140deg,#a48cff16,transparent 60%)}
+.stamp{font-size:5.2rem;line-height:1;color:var(--acid);letter-spacing:-.1em}
+.stamp-caption{font: .7rem var(--mono);color:var(--muted);line-height:1.7}
+.about-text{font-size:1.18rem;line-height:1.9;color:#c8cbbb}
+.about-text strong{color:var(--paper);font-weight:650}
+.about-text .mark{color:var(--acid)}
+.pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.pill{font: .65rem var(--mono);padding:9px 12px;border:1px solid var(--line);border-radius:30px;color:#c8cbbb}
+.domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.domain{min-height:250px;padding:25px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff08,transparent);position:relative;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s,background .3s}
+.domain:hover{border-color:#d8ff6270;background:linear-gradient(145deg,#d8ff6210,transparent)}
+.domain .num{font: .7rem var(--mono);color:var(--acid)}
+.domain h3{font-size:1.45rem;letter-spacing:-.05em;margin:42px 0 12px}
+.domain p{color:var(--muted);font-size:.88rem;line-height:1.7;margin:0;max-width:290px}
+.domain .symbol{position:absolute;right:20px;top:17px;font-size:2rem;color:#a48cff;opacity:.85}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.project{min-height:300px;padding:30px;border:1px solid var(--line);position:relative;overflow:hidden;background:#171a15b8;transition:.3s;transform-style:preserve-3d}
+.project:hover{border-color:#a48cff88;transform:translateY(-5px)}
+.project:nth-child(2){background:linear-gradient(145deg,#a48cff18,#171a15 70%)}
+.project:nth-child(3){background:linear-gradient(145deg,#d8ff6212,#171a15 70%)}
+.project:nth-child(4){background:linear-gradient(145deg,#ff806b15,#171a15 70%)}
+.project-top{display:flex;justify-content:space-between;color:var(--muted);font: .67rem var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.project h3{font-size:2rem;letter-spacing:-.07em;margin:70px 0 12px}
+.project p{color:var(--muted);font-size:.9rem;line-height:1.7;max-width:440px}
+.project .arrow{position:absolute;right:28px;bottom:25px;color:var(--acid);font-size:1.5rem}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.principle{padding:28px;border-right:1px solid var(--line)}.principle:last-child{border:0}
+.principle b{font: .68rem var(--mono);color:var(--coral);letter-spacing:.12em}
+.principle h3{font-size:1.35rem;letter-spacing:-.04em;margin:26px 0 10px}
+.principle p{color:var(--muted);font-size:.86rem;line-height:1.7;margin:0}
+.contact{padding:100px 0 70px}
+.contact-panel{padding:clamp(30px,6vw,70px);border:1px solid rgba(216,255,98,.35);background:radial-gradient(ellipse at 90% 10%,#a48cff20,transparent 45%),linear-gradient(120deg,#d8ff620d,transparent);position:relative;overflow:hidden}
+.contact-panel h2{max-width:780px;font-size:clamp(3rem,7vw,6.8rem)}
+.contact-panel p{color:var(--muted);max-width:520px;line-height:1.8}
+footer{padding:25px 0 35px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font: .65rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.cursor-glow{position:fixed;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#d8ff6210,transparent 68%);pointer-events:none;z-index:-1;transform:translate(-50%,-50%)}
+@media(max-width:800px){
+ .wrap{width:min(100% - 34px,600px)}.navlinks{display:none}.hero{grid-template-columns:1fr;padding:75px 0 95px;gap:5px}.hero-art{height:350px;grid-row:1}.hero-copy{font-size:1rem}.scrollhint{bottom:20px}
+ .about-grid{grid-template-columns:1fr;gap:25px}.about-stamp{min-height:220px}.domain-grid{grid-template-columns:1fr 1fr}.projects{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.principle{border-right:0;border-bottom:1px solid var(--line)}.principle:last-child{border-bottom:0}
+ section{padding:78px 0}.section-head{display:block}.section-note{margin-top:18px}.status{font-size:.58rem}
+}
+@media(max-width:460px){.domain-grid{grid-template-columns:1fr}.hero-art{height:320px}.tag-a{left:-2%}.tag-b{right:-2%}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="field"></div><div class="grain"></div><div class="cursor-glow" id="glow"></div>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#top">A<span>.</span></a>
+  <div class="navlinks"><a href="#about">About</a><a href="#domains">Interests</a><a href="#work">Projects</a><a href="#principles">Approach</a></div>
+  <div class="status">● IN BUILD MODE</div>
+</nav>
+<main id="top">
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Independent mind · perpetual learner</div>
+    <h1>Building<br>at the <span class="outline">edges</span><span class="accent">.</span></h1>
+    <p class="hero-copy">I’m Ankush — curious about how technology works, how people think, and how ideas become useful systems. I explore, build, break things down, and keep learning.</p>
+    <div class="hero-actions"><a class="btn primary" href="#work">Explore my work <span>↘</span></a><a class="btn" href="#about">A little about me <span>↗</span></a></div>
+  </div>
+  <div class="hero-art" aria-label="Abstract 3D monogram artwork">
+    <div class="orbit-card"><div class="core"><strong>A.</strong><small>CURIOUS BY DESIGN</small></div></div>
+    <div class="float-tag tag-a">SYSTEMS / 01</div><div class="float-tag tag-b">IDEAS → REALITY</div><div class="float-tag tag-c">ALWAYS LEARNING</div>
+  </div>
+  <div class="scrollhint"><span>↓</span> Scroll to explore</div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="section-head"><div><div class="kicker">01 / The person</div><h2>More than<br>one direction.</h2></div><p class="section-note">A work in progress, by intention. I’m interested in the overlap between technical skill, creative thinking, and real-world impact.</p></div>
+  <div class="about-grid">
+    <div class="about-stamp"><div class="stamp">A<span style="color:var(--lilac)">↗</span></div><div class="stamp-caption">LEARN DEEPLY.<br>BUILD THOUGHTFULLY.<br>STAY ADAPTABLE.</div></div>
+    <div><p class="about-text">My interests move across <strong>computer science, cybersecurity, AI, digital communities, and creative production.</strong> I enjoy understanding what happens behind the interface — the logic, architecture, incentives, and human decisions that shape a system.<br><br>I’m also drawn to <span class="mark">governance and public policy</span>: technology matters most when it improves how people live, learn, and work. My long-term direction is to build strong technical foundations, understand institutions, and contribute to meaningful systems.</p>
+    <div class="pill-row"><span class="pill">Curiosity first</span><span class="pill">Long-term thinking</span><span class="pill">Build in public</span><span class="pill">Practical over hype</span></div></div>
+  </div>
+</section>
+
+<section id="domains" class="reveal">
+  <div class="section-head"><div><div class="kicker">02 / Areas of exploration</div><h2>What pulls<br>my attention.</h2></div><p class="section-note">Not boxes to stay inside — connected fields I want to understand and work across.</p></div>
+  <div class="domain-grid">
+    <article class="domain tilt"><span class="num">01 — TECH</span><span class="symbol">⌘</span><h3>Cybersecurity</h3><p>Learning networks, operating systems, security thinking, and how digital systems can be made more resilient.</p></article>
+    <article class="domain tilt"><span class="num">02 — INTELLIGENCE</span><span class="symbol">✳</span><h3>AI & computing</h3><p>Exploring voice AI, automation, software, and the practical possibilities of emerging technology.</p></article>
+    <article class="domain tilt"><span class="num">03 — CREATION</span><span class="symbol">◈</span><h3>Digital worlds</h3><p>Building online communities, game experiences, cinematic scenes, and tools that bring people together.</p></article>
+    <article class="domain tilt"><span class="num">04 — MEDIA</span><span class="symbol">▶</span><h3>Content systems</h3><p>Studying storytelling, editing, audience attention, and the craft behind useful digital media.</p></article>
+    <article class="domain tilt"><span class="num">05 — SOCIETY</span><span class="symbol">⌬</span><h3>Policy & governance</h3><p>Thinking about institutions, public systems, technology policy, and how decisions shape outcomes.</p></article>
+    <article class="domain tilt"><span class="num">06 — STRATEGY</span><span class="symbol">↗</span><h3>Entrepreneurship</h3><p>Learning how to turn skills into services, products, sustainable work, and independent capability.</p></article>
+  </div>
+</section>
+
+<section id="work" class="reveal">
+  <div class="section-head"><div><div class="kicker">03 / Selected explorations</div><h2>Ideas in<br>motion.</h2></div><p class="section-note">A snapshot of projects and experiments. These are evolving builds, not claims of finished products.</p></div>
+  <div class="projects">
+    <article class="project tilt"><div class="project-top"><span>VOICE AI / EXPERIMENT</span><span>01</span></div><h3>Project Echo</h3><p>An exploration into expressive AI voice generation — preserving a consistent voice identity while experimenting with emotion and delivery.</p><span class="arrow">↗</span></article>
+    <article class="project tilt"><div class="project-top"><span>COMMUNITY / BOT</span><span>02</span></div><h3>Lara</h3><p>A multi-server Discord bot concept focused on community utility, modular commands, media features, and a foundation that can grow over time.</p><span class="arrow">↗</span></article>
+    <article class="project tilt"><div class="project-top"><span>COMMUNITY / DESIGN</span><span>03</span></div><h3>Enigmas World</h3><p>A community concept built around connection, creativity, gaming, and belonging — with a clear identity and thoughtful structure.</p><span class="arrow">↗</span></article>
+    <article class="project tilt"><div class="project-top"><span>GAME PRODUCTION / STORY</span><span>04</span></div><h3>Minecraft Cinematics</h3><p>Experimenting with in-game scenes, characters, dialogue, movement, and cinematic storytelling inside a flexible world.</p><span class="arrow">↗</span></article>
+  </div>
+</section>
+
+<section id="principles" class="reveal">
+  <div class="section-head"><div><div class="kicker">04 / Operating principles</div><h2>How I try<br>to work.</h2></div></div>
+  <div class="principles">
+    <article class="principle"><b>01 / CLARITY</b><h3>Understand before scaling.</h3><p>Learn the fundamentals, question assumptions, and know why a system works before making it bigger.</p></article>
+    <article class="principle"><b>02 / EXECUTION</b><h3>Small steps, real output.</h3><p>Prefer a working prototype and honest progress over impressive plans that never leave the page.</p></article>
+    <article class="principle"><b>03 / PERSPECTIVE</b><h3>Think beyond the screen.</h3><p>Technical decisions affect people. Good work considers incentives, consequences, and the wider context.</p></article>
+  </div>
+</section>
+
+<section class="contact reveal" id="contact">
+  <div class="contact-panel"><div class="kicker">05 / The next chapter</div><h2>Still learning.<br><span style="color:var(--acid)">Still building.</span></h2><p>This portfolio is a living snapshot. As projects mature, this space will grow with the work, lessons, and ideas worth sharing.</p><a class="btn primary" href="#top">Back to the beginning ↑</a></div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> ANKUSH — PERSONAL PORTFOLIO</span><span>MADE OF CURIOSITY & ITERATION</span><span>NO SHORTCUTS. JUST SYSTEMS.</span></footer>
+</div>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Reveal sections as they enter the viewport.
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Gentle pointer glow and 3D card tilt. Disabled on touch/reduced-motion devices.
+const glow = document.getElementById('glow');
+const canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (canHover && !reduceMotion) {
+  window.addEventListener('pointermove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  }, {passive:true});
+  document.querySelectorAll('.tilt').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(850px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateY(-3px)`;
+    });
+    card.addEventListener('pointerleave', () => card.style.transform = '');
+  });
+}
+</script>
+</body>
+</html>
